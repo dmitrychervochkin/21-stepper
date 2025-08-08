@@ -1,0 +1,14 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 30px;
+    height: 100vh;
+
+    &__actions {
+        display: flex;
+        gap: 20px;
+    }
+}

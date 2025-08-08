@@ -1,0 +1,126 @@
+.stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    position: relative;
+
+    &__container {
+        display: flex;
+        gap: 100px;
+
+        & .step {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            position: relative;
+
+            &:first-child::before {
+                content: "";
+                position: absolute;
+                width: calc(50% - 20px);
+                left: 0;
+                height: 10px;
+                background-color: #535353;
+                top: 15px;
+                transform: translateY(-50%);
+            }
+            &:last-child::before {
+                content: "";
+                position: absolute;
+                width: calc(50% - 20px);
+                right: 0;
+                height: 10px;
+                background-color: #535353;
+                top: 15px;
+                transform: translateY(-50%);
+            }
+
+            & .number {
+                border-radius: 50%;
+                outline: 15px solid #535353;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            &.active .number {
+                background-color: #8798e2;
+                color: black;
+            }
+            &.inactive .number {
+                background-color: #bebebe;
+                color: black;
+            }
+            &.active .name {
+                color: white;
+            }
+            &.inactive .name {
+                color: #bebebe;
+            }
+            &.current .name {
+                color: #29d677;
+            }
+            &.current .number {
+                background-color: #9ae0af;
+                color: #000000;
+            }
+        }
+    }
+    &__actions {
+        display: flex;
+        gap: 20px;
+
+        & button {
+            font-size: 20px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        & button:first-child {
+            background-color: transparent;
+            color: #bebebe;
+
+            &:hover {
+                color: black;
+                cursor: pointer;
+            }
+        }
+        & button:last-child {
+            background-color: #aab4e2;
+
+            &:hover {
+                background-color: #8798e2;
+                cursor: pointer;
+            }
+        }
+        & button:disabled {
+            cursor: not-allowed;
+            color: #8b8b8b;
+            &:hover {
+                color: #8b8b8b;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    &__line {
+        width: 100%;
+        background-color: #bebebe;
+        position: absolute;
+        height: 3px;
+        top: 15px;
+        z-index: -1;
+        overflow: hidden;
+
+        &--progress {
+            height: 100%;
+            background-color: #8798e2;
+            transition: width 0.3s ease-in-out;
+        }
+    }
+}
